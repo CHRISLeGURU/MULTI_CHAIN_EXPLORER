@@ -55,8 +55,9 @@ export const getEthereumBalance = async (address: string): Promise<BalanceResult
     }
     
     // Get balance from Etherscan API with API key
-    const response = await fetch(`https://api.etherscan.io/api?module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`)
-    
+    //const response = await fetch(`https://api.etherscan.io/api?module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`)
+    const response = await fetch (`https://api.etherscan.io/v2/api?chainid=1&module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`);
+
     if (!response.ok) {
       throw new Error(`Ethereum API error: ${response.status}`)
     }
@@ -315,8 +316,9 @@ export const getBnbChainBalance = async (address: string): Promise<BalanceResult
     }
     
     // Get balance from BscScan API with API key
-    const response = await fetch(`https://api.bscscan.com/api?module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`)
-    
+    //const response = await fetch(`https://api.bscscan.com/api?module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`)
+     const response = await fetch (`https://api.etherscan.io/v2/api?chainid=56&module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`);
+
     if (!response.ok) {
       throw new Error(`BNB Chain API error: ${response.status}`)
     }
@@ -363,8 +365,8 @@ export const getPolygonBalance = async (address: string): Promise<BalanceResult>
     }
     
     // Get balance from PolygonScan API with API key
-    const response = await fetch(`https://api.polygonscan.com/api?module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`)
-    
+    //const response = await fetch(`https://api.polygonscan.com/api?module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`)
+        const response = await fetch (`https://api.etherscan.io/v2/api?chainid=137&module=account&action=balance&address=${address}&tag=latest&apikey=${apiKey}`);
     if (!response.ok) {
       throw new Error(`Polygon API error: ${response.status}`)
     }

@@ -22,9 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.bolt
 .env
-.bolt
-.bolt
+*.bolt
+
+
 
 
 
