@@ -84,6 +84,15 @@ const networks: Network[] = [
     explorerUrl: 'https://snowtrace.io/address/'
   },
   {
+    id: 'safrochain',
+    name: 'SafroChain',
+    symbol: 'SAF',
+    color: 'border-blue-500/50 bg-blue-500/10 text-blue-400',
+    icon: <div className="w-4 h-4 rounded-full bg-blue-500" />,
+    placeholder: 'addr_safro1234gyhevx9jgaxzru2l3tsfl0dm65pfcg9hwc5',
+    explorerUrl: 'https://explorer.safrochain.network/address/'
+  },
+  {
     id: 'solana',
     name: 'Solana',
     symbol: 'SOL',
@@ -149,7 +158,7 @@ const BalanceChecker: React.FC<BalanceCheckerProps> = ({ onBack }) => {
   const [isNetworkListExpanded, setIsNetworkListExpanded] = useState(false)
 
   // List of supported networks (with working APIs) - Algorand moved to coming soon
-  const supportedNetworks = ['bitcoin', 'ethereum', 'cardano', 'sui', 'solana', 'bnb-chain', 'polygon', 'avalanche']
+  const supportedNetworks = ['bitcoin', 'ethereum', 'cardano', 'sui', 'solana', 'bnb-chain', 'polygon', 'avalanche', 'safrochain']
 
   const handleAddressChange = (value: string) => {
     setAddress(value)
@@ -501,7 +510,7 @@ const BalanceChecker: React.FC<BalanceCheckerProps> = ({ onBack }) => {
                       Enter a wallet address and select a network to see the balance results here.
                     </p>
                     <div className="text-sm text-cyan-400">
-                      ✅ 8 networks ready: Bitcoin, Ethereum, BNB Chain, Polygon, Avalanche, Solana, Cardano, and Sui!
+                      ✅ 9 networks ready: Bitcoin, Ethereum, BNB Chain, Polygon, Avalanche, Solana, Cardano, Sui, and SafroChain!
                     </div>
                   </CardContent>
                 </Card>
@@ -519,7 +528,7 @@ const BalanceChecker: React.FC<BalanceCheckerProps> = ({ onBack }) => {
             {[
               { icon: Shield, text: 'Secure & Private', desc: 'No data stored' },
               { icon: Zap, text: 'Real-time Data', desc: 'Live blockchain data' },
-              { icon: Globe, text: 'Multi-Chain', desc: '8 networks ready' },
+              { icon: Globe, text: 'Multi-Chain', desc: '9 networks ready' },
             ].map((feature, index) => (
               <div key={index} className="flex items-center gap-3 text-slate-400">
                 <div className="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center">
