@@ -451,6 +451,39 @@ export const getAvalancheBalance = async (address: string): Promise<BalanceResul
   }
 }
 
+// SafroChain API using @cosmjs/stargate (Cosmos SDK blockchain)
+export const getSafroChainBalance = async (address: string): Promise<BalanceResult> => {
+  try {
+    // Dynamic import to avoid issues with SSR/bundlers
+    const { StargateClient } = await import('@cosmjs/stargate')
+    
+    const RPC = 'https://rpc1.safrochain.network'
+    const DENOM = 'usaf'
+    
+    // Connect to SafroChain RPC
+    const client = await StargateClient.connect(RPC)
+    
+    // Get balance for the address
+    const balance = await client.getBalance(address, DENOM)
+    
+    // Convert usaf to SAF (1 SAF = 1,000,000 usaf)
+    const balanceInSAF = (parseInt(balance.amount) / 1000000).toFixed(6)
+    
+    // No USD conversion for SafroChain (not yet available on CoinGecko)
+    const usdValue = '0'
+    
+    return {
+      native: balanceInSAF,
+      usd: usdValue,
+      symbol: 'SAF',
+      network: 'SafroChain'
+    }
+  } catch (error) {
+    console.error('SafroChain balance fetch error:', error)
+    throw new Error('Failed to fetch SafroChain balance. Please check the address format.')
+  }
+}
+
 // Main balance checker function
 export const getBalance = async (address: string, network: string): Promise<BalanceResult> => {
   if (!address.trim()) {
@@ -476,6 +509,8 @@ export const getBalance = async (address: string, network: string): Promise<Bala
       return await getPolygonBalance(address)
     case 'avalanche':
       return await getAvalancheBalance(address)
+    case 'safrochain':
+      return await getSafroChainBalance(address)
     default:
       throw new Error(`Network ${network} is not yet supported`)
   }
@@ -505,6 +540,9 @@ export const validateAddress = (address: string, network: string): boolean => {
     case 'algorand':
       // Algorand address validation (Base32 encoded, 58 characters)
       return /^[A-Z2-7]{58}$/.test(address)
+    case 'safrochain':
+      // SafroChain address validation (Cosmos bech32 format, starts with addr_safro)
+      return /^addr_safro[a-z0-9]+$/.test(address)
     default:
       return true // For other networks, we'll validate later
   }
