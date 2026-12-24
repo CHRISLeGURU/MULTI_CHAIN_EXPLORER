@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Web3HeroSection from './components/Web3HeroSection/index';
 import BalanceChecker from './components/BalanceChecker/index';
 
