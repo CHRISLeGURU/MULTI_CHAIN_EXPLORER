@@ -69,7 +69,7 @@ export const NETWORKS: Network[] = [
     color: 'border-blue-500/50 bg-blue-500/10 text-blue-400',
     icon: 'circle',
     iconColor: 'bg-blue-500',
-    placeholder: 'addr_safro1234gyhevx9jgaxzru2l3tsfl0dm65pfcg9hwc5',
+    placeholder: 'addr_safro1ycelp9h8msay50l40adj052u63d49s68j8wye4',
     explorerUrl: 'https://explorer.safrochain.network/address/'
   },
   {
