@@ -35,7 +35,8 @@ export class CardanoProvider extends BaseBlockchainProvider {
     }
 
     const data = await response.json()
-    const totalLovelace = data.amount.find((asset: any) => asset.unit === 'lovelace')?.quantity || '0'
+    const assets: { unit: string; quantity: string }[] = data.amount
+    const totalLovelace = assets.find((asset) => asset.unit === 'lovelace')?.quantity || '0'
     return totalLovelace
   }
 }

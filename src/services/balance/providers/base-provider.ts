@@ -1,11 +1,11 @@
 // Base abstract class for blockchain providers
 
-import { BalanceResult } from '../types'
+import { BalanceResult, BlockchainConfig } from '../types'
 import { BLOCKCHAIN_CONFIGS } from '../config'
 import { coinGeckoService } from '../coingecko-service'
 
 export abstract class BaseBlockchainProvider {
-  protected readonly config: ReturnType<typeof BLOCKCHAIN_CONFIGS[keyof typeof BLOCKCHAIN_CONFIGS]>
+  protected readonly config: BlockchainConfig
 
   constructor(networkId: string) {
     const config = BLOCKCHAIN_CONFIGS[networkId]
