@@ -1,5 +1,7 @@
 # Multi-Chain Wallet Balance Checker
 
+**Live demo:** https://multichainexplorer1.vercel.app/
+
 A simple and developer-friendly web app that lets you check the balance of any public blockchain address across multiple networks — Bitcoin, Ethereum, Cardano, Polkadot, Sui, and Solana — and instantly see its USD equivalent using the CoinGecko API.
 
 ## Features
